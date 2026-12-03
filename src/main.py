@@ -9,7 +9,7 @@ from src.logger import setup_logger
 setup_logger()
 logger.info("Application starting...")
 
-from src.api.v1.routing import auth, concord, forms, universal, user, contacts
+from src.api.v1.routing import auth, concord, forms, rest, universal, user, contacts
 from src.exception_handlers import exception_handlers
 from src.middleware.logging import setup_logging_middleware
 
@@ -22,6 +22,7 @@ app.include_router(concord.router)
 app.include_router(forms.router)
 app.include_router(user.router)
 app.include_router(contacts.contacts)
+app.include_router(rest.router)
 
 
 app.mount("/static", StaticFiles(directory="src/static"), name="static")

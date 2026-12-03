@@ -35,6 +35,7 @@
             {% for j in form.accesses %}
             <div class="test-row">
                 <div class="item">{{ dict_department[j] }}</div>
+                <button value="{{ form.form_id }}" department-id="{{ j }}" title="Удалить доступ" class="button delete-department" onclick="deleteDepartment(event)">✕</button>
             </div>
             {% endfor %}
         {% endif %}
@@ -141,6 +142,29 @@
                 type: 'test_delete',
                 form_id: test_id.value,
             }
+            fetch(url='{{ hosting_url }}control_forms/',
+                {method: 'POST', body: JSON.stringify(body)}).then(response => response.json())
+                    .then(data => {
+                        console.log(data);
+                        window.location.reload();
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                    });
+        }
+
+        // Новая функция для удаления отдела из теста
+        function deleteDepartment(event) {
+            let button = event.target;
+            let form_id = button.getAttribute('value');
+            let department_id = button.getAttribute('department-id');
+
+            let body = {
+                type: 'delete_access',
+                form_id: form_id,
+                department: department_id
+            }
+
             fetch(url='{{ hosting_url }}control_forms/',
                 {method: 'POST', body: JSON.stringify(body)}).then(response => response.json())
                     .then(data => {

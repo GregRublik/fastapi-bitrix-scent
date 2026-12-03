@@ -6,7 +6,8 @@ from src.repositories.bitrix import BitrixRepository
 from src.repositories.form import FormsTestsRepository
 from src.services import bitrix, form, uow
 from src.db.database import get_db_session
-from src.config import settings, SessionManager
+from src.config import settings
+from src.utils import SessionManager
 
 
 def verify_api_key(credentials: security.HTTPAuthorizationCredentials = Depends(security.HTTPBearer())) -> bool:

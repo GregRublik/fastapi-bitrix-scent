@@ -8,7 +8,7 @@ from src.exceptions import ModelNoFoundException, FormsTestsNoFoundException
 
 class FormService:
 
-    def __init__(self, repository: FormsTestsRepository, uow: UnitOfWorkService,):
+    def __init__(self, repository: FormsTestsRepository, uow: UnitOfWorkService):
         self.repository = repository
         self.uow = uow
 
@@ -49,3 +49,26 @@ class FormService:
 
         except ModelNoFoundException:
             raise FormsTestsNoFoundException
+
+    async def delete_access_from_form_department(self, form_id: int, department_id: str):
+
+        try:
+
+            form_db = await self.get_form_by_id(form_id)
+
+            if not form_db.accesses:
+                raise ValueError(f"No accesses found for form {form_id}")
+
+            list_department = form_db.accesses
+            if str(department_id) in list_department:
+                list_department.remove(str(department_id))
+            else:
+                raise ValueError(f"Department {department_id} not found in accesses")
+
+            async with self.uow:
+                return await self.repository.change_one(self.uow.session, form_id, {"accesses": list_department})
+
+        except ModelNoFoundException:
+            raise FormsTestsNoFoundException
+        except ValueError as e:
+            raise e

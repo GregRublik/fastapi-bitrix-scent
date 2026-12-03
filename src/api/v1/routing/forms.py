@@ -107,7 +107,8 @@ async def employee_testing(
             for form in forms
             if form.accesses and str(department_id) in form.accesses
         ]
-    logger.info(f"forms - {forms_access}")
+    print(f"forms - {forms_access}")
+    logger.info(f"{forms_access}")
     return templates.TemplateResponse(
         request,
         name="employee_testing.html",
@@ -173,3 +174,5 @@ async def control_forms(
         await form_service.add_access_to_form_department(body['form_id'], body)
     elif body['type'] == 'test_delete':
         await form_service.delete_form(body['form_id'])
+    elif body['type'] == 'delete_access':
+        await form_service.delete_access_from_form_department(body['form_id'], body['department'])
